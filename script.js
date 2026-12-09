@@ -1105,17 +1105,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
-document.addEventListener("DOMContentLoaded", () => {
-  const docLinks = document.querySelectorAll("a[data-doc]");
-  if (!docLinks.length) return;
-
-  // Справочник файлов и имён при скачивании для каждого документа
   const DOCS_CONFIG = {
     declaration: {
-      ru: { path: "docs/declaration-ru.pdf", name: "Lumbini-Declaration-RU.pdf" },
-      en: { path: "docs/declaration-en.pdf", name: "Lumbini-Declaration-EN.pdf" },
-      zh: { path: "docs/declaration-zh.pdf", name: "Lumbini-Declaration-ZH.pdf" },
-      bo: { path: "docs/declaration-bo.pdf", name: "Lumbini-Declaration-BO.pdf" }
+      ru: { path: "declaration-ru.pdf", name: "Lumbini-Declaration-RU.pdf" },
+      en: { path: "declaration-en.pdf", name: "Lumbini-Declaration-EN.pdf" },
+      zh: { path: "declaration-zh.pdf", name: "Lumbini-Declaration-ZH.pdf" },
+      bo: { path: "declaration-bo.pdf", name: "Lumbini-Declaration-BO.pdf" }
     },
     charter: {
       ru: { path: "docs/charter-ru.pdf", name: "OBC-Charter-RU.pdf" },
@@ -1124,49 +1119,9 @@ document.addEventListener("DOMContentLoaded", () => {
       bo: { path: "docs/charter-bo.pdf", name: "OBC-Charter-BO.pdf" }
     },
     privileges: {
-      ru: { path: "docs/privileges-ru.pdf", name: "OBC-Privileges-RU.pdf" },
-      en: { path: "docs/privileges-en.pdf", name: "OBC-Privileges-EN.pdf" },
-      zh: { path: "docs/privileges-zh.pdf", name: "OBC-Privileges-ZH.pdf" },
-      bo: { path: "docs/privileges-bo.pdf", name: "OBC-Privileges-BO.pdf" }
+      ru: { path: "privileges-ru.pdf", name: "OBC-Privileges-RU.pdf" },
+      en: { path: "privileges-en.pdf", name: "OBC-Privileges-EN.pdf" },
+      zh: { path: "privileges-zh.pdf", name: "OBC-Privileges-ZH.pdf" },
+      bo: { path: "privileges-bo.pdf", name: "OBC-Privileges-BO.pdf" }
     }
   };
-
-  function updateAllDocLinks(lang) {
-    const code = (lang || "ru").trim().toLowerCase();
-
-    docLinks.forEach((link) => {
-      const docKey = link.dataset.doc;
-      const docVersions = DOCS_CONFIG[docKey];
-      if (!docVersions) return;
-
-      const file = docVersions[code] || docVersions.ru;
-      link.href = file.path;
-      link.setAttribute("download", file.name);
-    });
-  }
-
-  // 1. Устанавливаем ссылки при загрузке страницы
-  const savedLang =
-    localStorage.getItem("site_selected_lang") ||
-    localStorage.getItem("obc_lang") ||
-    document.documentElement.lang ||
-    "ru";
-  updateAllDocLinks(savedLang);
-
-  // 2. Следим за сменой языка на теге <html>
-  const observer = new MutationObserver(() => {
-    updateAllDocLinks(document.documentElement.lang);
-  });
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["lang"]
-  });
-
-  // 3. Обновляем при клике на любую кнопку переключателя языка
-  document.addEventListener("click", (e) => {
-    const langEl = e.target.closest("[data-lang]");
-    if (langEl) {
-      updateAllDocLinks(langEl.dataset.lang);
-    }
-  });
-});
