@@ -1105,6 +1105,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 });
+document.addEventListener("DOMContentLoaded", () => {
+  const docLinks = document.querySelectorAll("a[data-doc]");
+  if (!docLinks.length) return;
+
   const DOCS_CONFIG = {
     declaration: {
       ru: { path: "declaration-ru.pdf", name: "Lumbini-Declaration-RU.pdf" },
@@ -1125,3 +1129,40 @@ document.addEventListener('DOMContentLoaded', () => {
       bo: { path: "privileges-bo.pdf", name: "OBC-Privileges-BO.pdf" }
     }
   };
+
+  function updateAllDocLinks(lang) {
+    const code = (lang || "ru").trim().toLowerCase();
+
+    docLinks.forEach((link) => {
+      const docKey = link.dataset.doc;
+      const docVersions = DOCS_CONFIG[docKey];
+      if (!docVersions) return;
+
+      const file = docVersions[code] || docVersions.ru;
+      link.href = file.path;
+      link.setAttribute("download", file.name);
+    });
+  }
+
+  const savedLang =
+    localStorage.getItem("site_selected_lang") ||
+    localStorage.getItem("obc_lang") ||
+    document.documentElement.lang ||
+    "ru";
+  updateAllDocLinks(savedLang);
+
+  const observer = new MutationObserver(() => {
+    updateAllDocLinks(document.documentElement.lang);
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"]
+  });
+
+  document.addEventListener("click", (e) => {
+    const langEl = e.target.closest("[data-lang]");
+    if (langEl) {
+      updateAllDocLinks(langEl.dataset.lang);
+    }
+  });
+});
