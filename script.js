@@ -1109,7 +1109,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const pdfBtn = document.getElementById("charter-pdf-btn");
   if (!pdfBtn) return;
 
-  // Настройки файлов и имен при скачивании для каждого языка
   const CHARTER_FILES = {
     ru: { path: "docs/charter-ru.pdf", filename: "Ustav-OBS-RU.pdf" },
     en: { path: "docs/charter-en.pdf", filename: "OBC-Charter-EN.pdf" },
@@ -1121,15 +1120,16 @@ document.addEventListener("DOMContentLoaded", () => {
     const file = CHARTER_FILES[lang] || CHARTER_FILES.ru;
     pdfBtn.href = file.path;
     pdfBtn.setAttribute("download", file.filename);
+    pdfBtn.setAttribute("target", "_blank");
   }
 
-  // 1. Обновляем ссылку сразу при загрузке страницы (учитывая сохранённый в localStorage язык)
-  const initialLang = localStorage.getItem("site_selected_lang") || document.documentElement.lang || "ru";
+  const initialLang = localStorage.getItem("obc_lang") || "ru";
   updatePdfLink(initialLang);
 
-  // 2. Обновляем ссылку каждый раз, когда пользователь переключает язык в шапке
-  window.addEventListener("site:languageChanged", (event) => {
-    const newLang = event.detail?.language;
-    if (newLang) updatePdfLink(newLang);
+  document.querySelectorAll("[data-lang], .lang-btn, .lang-switcher a").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const lang = (btn.dataset.lang || btn.textContent).trim().toLowerCase();
+      if (CHARTER_FILES[lang]) updatePdfLink(lang);
+    });
   });
 });
