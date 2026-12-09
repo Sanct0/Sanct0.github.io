@@ -294,10 +294,11 @@ a:hover {
 }
 
 /* 2. Ассоциированные государства */
-#cn, #cn path, #tw, #tw path {
+#cn, #cn path, #tw, #tw path, #kp, #kp path {
   fill: #f0df35 !important;
   cursor: pointer;
 }
+
 
 /* 3. Государства-наблюдатели */
 #ru, #ru path, #us, #us path, #in, #in path, 
@@ -310,11 +311,12 @@ a:hover {
 #mn:hover path, #jp:hover path, #kr:hover path, #th:hover path, 
 #vn:hover path, #la:hover path, #kh:hover path, #mm:hover path, 
 #np:hover path, #bt:hover path, #lk:hover path,
-#cn:hover path, #tw:hover path,
+#cn:hover path, #tw:hover path, #kp:hover, #kp:hover path,
 #ru:hover path, #us:hover path, #in:hover path, #id:hover path, 
 #my:hover path, #ph:hover path, #sg:hover path {
   opacity: 0.85;
 }
+
 
 /* Выделение и подсветка при клике (в фирменный шафрановый цвет) */
 .active-country, .active-country path {
@@ -3032,4 +3034,29 @@ html[lang="bo"] li {
   border-color: #1A2B4C !important;
   color: #1A2B4C !important;
   font-weight: 700 !important;
+}
+/* Картинка внутри карточки таймлайна */
+.h-card-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  object-position: center top; /* Чтобы не обрезались головы и надпись на баннере */
+  display: block;
+  margin: 6px 0 8px 0;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Увеличиваем высоту трека сверху и снизу под карточки с фото */
+.h-timeline-track {
+  display: flex;
+  position: relative;
+  min-width: max-content;
+  padding: 255px 0; /* Было 150px 0 */
+}
+
+.h-timeline-item {
+  position: relative;
+  width: 260px; /* Было 240px */
+  margin-right: 20px;
+  flex-shrink: 0;
 }
